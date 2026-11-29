@@ -43,7 +43,6 @@ export const personalData = {
 
 export const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
   { label: "Works", href: "#works" },
   { label: "Process", href: "#process" },
   { label: "Roadmap", href: "#roadmap" },

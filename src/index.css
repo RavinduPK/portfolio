@@ -2335,7 +2335,7 @@ body::after {
   left: .8rem;
   right: .8rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   z-index: 2;
   gap: .4rem;

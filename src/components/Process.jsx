@@ -18,36 +18,16 @@ function ChevronRight() {
   );
 }
 
-function PlayIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
-      <polygon points="5 3 19 12 5 21 5 3" />
-    </svg>
-  );
-}
-
-function PauseIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
-      <rect x="6" y="4" width="4" height="16" />
-      <rect x="14" y="4" width="4" height="16" />
-    </svg>
-  );
-}
-
 export default function Process() {
   const [activeStep, setActiveStep] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
-  const [isAutoPlay, setIsAutoPlay] = useState(true);
-  const [isHovered, setIsHovered] = useState(false);
 
   const reelRef = useRef(null);
   const isDragging = useRef(false);
   const startX = useRef(0);
   const scrollLeftPos = useRef(0);
-  const autoPlayTimerRef = useRef(null);
 
   // Update scroll boundaries and progress indicator
   const updateScrollState = useCallback(() => {
@@ -60,7 +40,7 @@ export default function Process() {
     setCanScrollRight(currentScroll < maxScroll - 12);
     setScrollProgress(maxScroll > 0 ? (currentScroll / maxScroll) * 100 : 0);
 
-    // Calculate nearest active step
+    // Calculate nearest active step based on card positions
     const cards = el.querySelectorAll('.proc-card');
     if (!cards.length) return;
 
@@ -115,20 +95,6 @@ export default function Process() {
     scrollToStep(nextIdx);
   };
 
-  // Horizontal mouse wheel navigation
-  const handleWheel = (e) => {
-    const el = reelRef.current;
-    if (!el) return;
-    // Only intercept if horizontal movement or shifted
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // browser handles native deltaX
-    if (e.shiftKey) return;
-
-    // Gentle assist horizontal scroll
-    if (Math.abs(e.deltaY) > 20) {
-      el.scrollBy({ left: e.deltaY * 0.85, behavior: 'auto' });
-    }
-  };
-
   // Mouse drag to scroll
   const onMouseDown = (e) => {
     const el = reelRef.current;
@@ -154,33 +120,6 @@ export default function Process() {
     const el = reelRef.current;
     if (el) el.classList.remove('dragging');
   };
-
-  // Interactive Auto-Play animated feature
-  useEffect(() => {
-    if (!isAutoPlay || isHovered) {
-      if (autoPlayTimerRef.current) clearInterval(autoPlayTimerRef.current);
-      return;
-    }
-
-    autoPlayTimerRef.current = setInterval(() => {
-      setActiveStep((prev) => {
-        const next = (prev + 1) % processSteps.length;
-        const el = reelRef.current;
-        if (el) {
-          const cards = el.querySelectorAll('.proc-card');
-          if (cards[next]) {
-            const targetPos = cards[next].offsetLeft - el.offsetLeft;
-            el.scrollTo({ left: targetPos, behavior: 'smooth' });
-          }
-        }
-        return next;
-      });
-    }, 4200);
-
-    return () => {
-      if (autoPlayTimerRef.current) clearInterval(autoPlayTimerRef.current);
-    };
-  }, [isAutoPlay, isHovered]);
 
   return (
     <section id="process">
@@ -227,23 +166,8 @@ export default function Process() {
             ))}
           </div>
 
-          {/* Right Action Controls: Auto-flow toggle & Arrows */}
+          {/* Right Action Controls: Navigation Arrows */}
           <div className="proc-action-controls">
-            <button
-              type="button"
-              className={`proc-autoplay-btn ${isAutoPlay ? 'playing' : 'paused'}`}
-              onClick={() => {
-                setIsAutoPlay((prev) => !prev);
-                cyberAudio.playScrambleTick();
-              }}
-              title={isAutoPlay ? "Pause Auto-Flow" : "Enable Auto-Flow Animation"}
-              aria-label={isAutoPlay ? "Pause Auto-Flow" : "Enable Auto-Flow"}
-            >
-              {isAutoPlay ? <PauseIcon /> : <PlayIcon />}
-              <span>{isAutoPlay ? "AUTO FLOW" : "PAUSED"}</span>
-              {isAutoPlay && !isHovered && <span className="proc-auto-timer-bar" />}
-            </button>
-
             <div className="proc-nav-arrows">
               <button
                 type="button"
@@ -270,27 +194,41 @@ export default function Process() {
         </div>
       </div>
 
+      {/* Visible Illuminated Stage Pipeline Connector */}
+      <div className="proc-stage-pipeline" aria-hidden="true">
+        <div className="proc-track-line">
+          <div
+            className="proc-track-progress"
+            style={{ width: `${(activeStep / (processSteps.length - 1)) * 100}%` }}
+          />
+          <div className="proc-laser-beam" />
+        </div>
+        <div className="proc-track-nodes">
+          {processSteps.map((step, idx) => (
+            <div
+              key={step.title}
+              className={`proc-track-node ${idx <= activeStep ? 'active' : ''} ${idx === activeStep ? 'current' : ''}`}
+              onClick={() => scrollToStep(idx)}
+              title={`Stage 0${idx + 1}: ${step.title}`}
+            >
+              <span className="node-dot" />
+              <span className="node-label">0{idx + 1}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Horizontal Pipeline Reel Track */}
       <div
         className="proc-reel-wrapper"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => {
-          setIsHovered(false);
-          onMouseUp();
-        }}
+        onMouseLeave={onMouseUp}
       >
-        {/* Animated Connecting Pipeline Rail */}
-        <div className="proc-pipeline-line" aria-hidden="true">
-          <div className="proc-pipeline-pulse" />
-        </div>
-
         <div
           ref={reelRef}
           className="proc-reel"
           onMouseDown={onMouseDown}
           onMouseMove={onMouseMove}
           onMouseUp={onMouseUp}
-          onWheel={handleWheel}
           tabIndex={0}
           role="region"
           aria-label="Horizontal Process Steps"
@@ -302,7 +240,7 @@ export default function Process() {
             return (
               <div
                 key={step.title}
-                className={`proc-card rev d${idx + 1} ${isActive ? 'card-active' : ''} ${isCompleted ? 'card-completed' : ''}`}
+                className={`proc-card ${isActive ? 'card-active' : ''} ${isCompleted ? 'card-completed' : ''}`}
                 onClick={() => scrollToStep(idx)}
               >
                 {/* Background Giant Watermark Step Number */}

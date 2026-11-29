@@ -1736,7 +1736,12 @@ body::after {
   left: 0;
   height: 2px;
   background: var(--cyan);
-  animation: autoTimerBarFill 4.2s linear infinite;
+  animation: autoTimerBarFill 4.5s linear infinite;
+}
+
+.proc-auto-timer-bar.paused {
+  animation-play-state: paused;
+  opacity: 0.45;
 }
 
 @keyframes autoTimerBarFill {
@@ -1776,37 +1781,110 @@ body::after {
   pointer-events: none;
 }
 
+/* Visible Illuminated Stage Pipeline */
+.proc-stage-pipeline {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  margin: 1.5rem auto 1rem;
+  padding: .5rem 1.5rem;
+}
+
+.proc-track-line {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.proc-track-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--pure));
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+  transition: width .4s cubic-bezier(.23, 1, .32, 1);
+}
+
+.proc-laser-beam {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 160px;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  animation: laserPulseSweep 2.8s linear infinite;
+}
+
+@keyframes laserPulseSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(650%); }
+}
+
+.proc-track-nodes {
+  position: relative;
+  top: -8px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.proc-track-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: all .25s ease;
+  user-select: none;
+}
+
+.node-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0d0f12;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: all .3s ease;
+}
+
+.proc-track-node:hover .node-dot {
+  border-color: var(--cyan);
+  transform: scale(1.2);
+}
+
+.proc-track-node.active .node-dot {
+  background: var(--cyan);
+  border-color: #fff;
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.proc-track-node.current .node-dot {
+  transform: scale(1.3);
+  box-shadow: 0 0 16px var(--cyan), 0 0 25px rgba(0, 240, 255, 0.5);
+}
+
+.node-label {
+  font-family: 'Space Mono', monospace;
+  font-size: .62rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: .4rem;
+  transition: color .25s ease;
+}
+
+.proc-track-node.active .node-label {
+  color: var(--pure);
+}
+
 /* Horizontal Pipeline Reel Wrapper */
 .proc-reel-wrapper {
   position: relative;
   width: 100%;
-  margin: 2rem 0;
-}
-
-/* Neon Connecting Circuit Rail */
-.proc-pipeline-line {
-  position: absolute;
-  top: 38px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.06);
-  z-index: 0;
-  overflow: hidden;
-}
-
-.proc-pipeline-pulse {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  width: 280px;
-  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-  animation: pipelineLaserSweep 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-@keyframes pipelineLaserSweep {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(600%); }
+  margin: 1rem 0 2rem;
 }
 
 /* Horizontal Reel Container */
@@ -1847,6 +1925,7 @@ body::after {
   padding: 1.6rem 1.4rem;
   position: relative;
   overflow: hidden;
+  opacity: 1 !important;
   transition: transform .4s cubic-bezier(.23, 1, .32, 1),
               border-color .4s,
               box-shadow .4s,

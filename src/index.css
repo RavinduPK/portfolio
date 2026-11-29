@@ -898,13 +898,151 @@ body::after {
 .hero-scroll-indicator {
   position: absolute;
   bottom: 3rem;
-  right: 5vw;
-  z-index: 1;
+  left: 5vw;
+  right: auto;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: .8rem;
   animation: fadeUp .8s 1.5s both;
+}
+
+/* Bottom-Right Download CV Quick Button (Fixed Floating on Scroll) */
+.hero-cv-corner {
+  position: fixed;
+  bottom: 2.5rem;
+  right: 5vw;
+  z-index: 450;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .5rem;
+  animation: fadeUp .8s 1.5s both;
+  pointer-events: auto;
+}
+
+.hero-cv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  background: rgba(14, 14, 14, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 100px;
+  padding: .65rem 1.25rem .65rem .85rem;
+  color: var(--pure);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  transition: all .35s cubic-bezier(.23, 1, .32, 1);
+  user-select: none;
+  animation: cvButtonFloat 3.2s ease-in-out infinite;
+}
+
+@keyframes cvButtonFloat {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 12px rgba(0, 240, 255, 0.08);
+  }
+  50% {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.75), 0 0 24px rgba(0, 240, 255, 0.28);
+  }
+}
+
+.hero-cv-btn:hover {
+  animation-play-state: paused;
+  background: rgba(22, 26, 30, 0.95);
+  border-color: rgba(0, 240, 255, 0.6);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.8), 0 0 28px rgba(0, 240, 255, 0.35);
+}
+
+.hero-cv-btn:active {
+  transform: translateY(-4px) scale(0.98);
+}
+
+.hero-cv-icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .3s ease;
+}
+
+.hero-cv-icon-wrap svg {
+  animation: cvArrowBounce 2s ease-in-out infinite;
+}
+
+@keyframes cvArrowBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+.hero-cv-btn:hover .hero-cv-icon-wrap {
+  background: var(--cyan);
+  color: var(--black);
+  transform: scale(1.05);
+}
+
+.hero-cv-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.hero-cv-title {
+  font-family: 'Space Mono', monospace;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--pure);
+}
+
+.hero-cv-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: .56rem;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+
+.hero-cv-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+  animation: pulseNeonDot 1.8s infinite;
+}
+
+.hero-cv-toast {
+  font-family: 'Space Mono', monospace;
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--cyan);
+  background: rgba(5, 5, 5, 0.92);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  border-radius: 8px;
+  padding: .35rem .75rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  animation: fadeInToast .25s ease-out;
+}
+
+@keyframes fadeInToast {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .scroll-txt {
@@ -4313,6 +4451,24 @@ textarea.fi,
   }
   .hero-scroll-indicator {
     display: none;
+  }
+
+  .hero-cv-corner {
+    bottom: 1.5rem;
+    right: 5vw;
+  }
+  .hero-cv-btn {
+    padding: .5rem 1rem .5rem .7rem;
+  }
+  .hero-cv-icon-wrap {
+    width: 28px;
+    height: 28px;
+  }
+  .hero-cv-title {
+    font-size: .65rem;
+  }
+  .hero-cv-sub {
+    font-size: .5rem;
   }
 
   .orb1 {

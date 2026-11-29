@@ -131,28 +131,52 @@ export const worksData = [
 
 export const processSteps = [
   {
-    stepNum: "01 — ARCHITECTURE",
+    stepNum: "01",
+    phase: "PHASE 01 // ARCHITECTURE",
+    tabLabel: "01 · Plan & Design",
+    tagline: "System Modeling & Wireframing",
     icon: "🔍",
     title: "PLAN & DESIGN",
-    desc: "In-depth system design, threat modeling, and responsive UI wireframing tailored for scalable performance and security."
+    desc: "In-depth system design, threat modeling, and responsive UI wireframing tailored for scalable performance and security.",
+    deliverables: ["System Architecture", "Threat Modeling", "Figma Wireframes"],
+    metric: "Foundation Stage",
+    accent: "cyan"
   },
   {
-    stepNum: "02 — DEVELOPMENT",
+    stepNum: "02",
+    phase: "PHASE 02 // DEVELOPMENT",
+    tabLabel: "02 · Develop Apps",
+    tagline: "High-Performance Full-Stack",
     icon: "⚡",
     title: "DEVELOP APPS",
-    desc: "Writing clean, modular, and maintainable code across full-stack web platforms and cross-platform mobile apps."
+    desc: "Writing clean, modular, and maintainable code across full-stack web platforms and cross-platform mobile apps.",
+    deliverables: ["Full-Stack Engineering", "Cross-Platform Mobile", "REST & GraphQL APIs"],
+    metric: "Core Build Stage",
+    accent: "purple"
   },
   {
-    stepNum: "03 — DEVOPS",
+    stepNum: "03",
+    phase: "PHASE 03 // DEVOPS",
+    tabLabel: "03 · Automate & DevOps",
+    tagline: "Continuous CI/CD Workflows",
     icon: "🔄",
     title: "AUTOMATE & DEVOPS",
-    desc: "Containerizing with Docker, orchestrating with Kubernetes, and setting up automated CI/CD testing and build pipelines."
+    desc: "Containerizing with Docker, orchestrating with Kubernetes, and setting up automated CI/CD testing and build pipelines.",
+    deliverables: ["Docker Containers", "Kubernetes Config", "Automated CI/CD"],
+    metric: "Pipeline Stage",
+    accent: "emerald"
   },
   {
-    stepNum: "04 — SECURITY",
+    stepNum: "04",
+    phase: "PHASE 04 // SECURITY",
+    tabLabel: "04 · Secure & Deploy",
+    tagline: "Cloud Hardening & Launch",
     icon: "🛡️",
     title: "SECURE & DEPLOY",
-    desc: "Comprehensive vulnerability scanning, SSL/TLS configuration, cloud hardening, and continuous monitoring."
+    desc: "Comprehensive vulnerability scanning, SSL/TLS configuration, cloud hardening, and continuous monitoring.",
+    deliverables: ["Vulnerability Audit", "Cloud Hardening", "Live Telemetry"],
+    metric: "Production Stage",
+    accent: "amber"
   }
 ];
 

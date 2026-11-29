@@ -17,7 +17,6 @@ import { marqueeRow1, marqueeRow2 } from './data/portfolioData';
 export default function App() {
   useEffect(() => {
     // Scroll reveal observer for .rev elements
-    const revEls = document.querySelectorAll('.rev');
     const revObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -29,9 +28,25 @@ export default function App() {
       { threshold: 0.12 }
     );
 
-    revEls.forEach((el) => revObs.observe(el));
+    const observeElements = () => {
+      document.querySelectorAll('.rev:not(.in)').forEach((el) => {
+        revObs.observe(el);
+      });
+    };
 
-    return () => revObs.disconnect();
+    observeElements();
+
+    // Dynamically observe new elements mounted later (e.g. view mode toggles, filter changes)
+    const mutationObserver = new MutationObserver(() => {
+      observeElements();
+    });
+
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      revObs.disconnect();
+      mutationObserver.disconnect();
+    };
   }, []);
 
   return (

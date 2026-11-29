@@ -324,7 +324,7 @@ export default function CareerClicks() {
               return (
                 <div
                   key={item.id}
-                  className={`click-card rev d${(index % 3) + 1}`}
+                  className="click-card"
                   onClick={() => handleOpenLightbox(item)}
                   role="button"
                   tabIndex={0}
@@ -419,7 +419,7 @@ export default function CareerClicks() {
         </div>
       ) : (
         /* Responsive Grid View */
-        <div className="clicks-grid-container rev d2">
+        <div className="clicks-grid-container">
           <div className="clicks-grid">
             {filteredClicks.map((item, index) => {
               const imagesList = getItemImages(item);
@@ -430,7 +430,7 @@ export default function CareerClicks() {
               return (
                 <div
                   key={item.id}
-                  className={`click-card rev d${(index % 3) + 1}`}
+                  className="click-card"
                   onClick={() => handleOpenLightbox(item)}
                   role="button"
                   tabIndex={0}
